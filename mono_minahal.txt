@@ -1,0 +1,137 @@
+Lab Task 4
+
+Part1:
+1.	Minahal_database
+        use Minahal_database 
+2.	 db.createCollection (“personals_collection”)
+3.	Db.personals_collection.insertMany([
+{registration_number:4072213001,name:”Ayesha Khan”,city:”Lahore”},
+{registration_number:4072213002,name:”Ali Raza”,city:”Karachi”},
+{registration_number:4072213003,name:”Sara Ahmed”,city:”Islamabad”},
+{registration_number:4072213004,name:”Usman Malik”,city:”Rawalpindi”},
+{registration_number:4072213005,name:”Hina Fatima”,city:”Multan”}])
+4.	db.createCollection("academics_collection”)
+5.	db.academics_collection.insertMany([
+  {
+    registration_number: 4072213001,
+    degree_enrolled: "BS Computer Science",
+    enrollment_year: 2023,
+    favorite_course: "Database Systems"},
+  {registration_number: 4072213002,
+    degree_enrolled: "BS Software Engineering",
+   enrollment_year: 2018,
+  favorite_course: "Web Development"  },
+  {
+    registration_number: 4072213003,
+   degree_enrolled: "BS Information Technology",
+    enrollment_year: 2023,
+    favorite_course: "Computer Networks"  },
+  {registration_number: 4072213004,
+  degree_enrolled: "BS Data Science",
+   enrollment_year: 2019,
+  favorite_course: "Machine Learning"},
+  {registration_number: 4072213005,
+               degree_enrolled: "BS Artificial Intelligence",
+    enrollment_year: 2022,
+    favorite_course: "Deep Learning"
+  }])
+6.	db.personals_collection.find().pretty()
+db.academics_collection.find().pretty()
+7.	db.personals_collection.find({ city: "Rawalpindi" }, { name: 1, _id: 0 })
+8.	db.academics_collection.find({ enrollment_year: 2019 }, { registration_number: 1, _id: 0 })
+  .forEach(function(doc) {
+   var reg = doc.registration_number;
+           var student = db.personals_collection.findOne({ registration_number: reg }, { name: 1, _id: 0 });
+    printjson(student);})
+9.	  db.personals_collection.updateMany(
+  { city: { $in: ["Rawalpindi", "Islamabad"] } },
+  { $set: { city: "Rawalpindi/Islamabad" } })
+10.	var oldStudents = db.academics_collection.find({ enrollment_year: { $lt: 2019} }).toArray();
+oldStudents.forEach(function(student) {
+  var reg = student.registration_number;
+  db.academics_collection.deleteOne({ registration_number: reg });
+  db.personals_collection.deleteOne({ registration_number: reg });})
+
+Part 2:
+                   use Minahal_database
+•	mongoimport --db Minahal_database --collection information --file data.json --jsonArray
+db.information.find({ ip_address: { $regex: /^(0*(?:[1-9][0-9]?|1[01][0-9]|12[0-6]))\./ } })
+  .forEach(doc => db.classA.insertOne(doc));
+db.information.find({ ip_address: { $regex: /^(1(2[8-9]|[3-8][0-9]|9[01]))\./ } })
+  .forEach(doc => db.classB.insertOne(doc));
+db.information.find({ ip_address: { $regex: /^(19[2-9]|2[01][0-9]|22[0-3])\./ } })
+  .forEach(doc => db.classC.insertOne(doc));
+db.information.find({ ip_address: { $regex: /^(22[4-9]|23[0-9])\./ } })
+  .forEach(doc => db.classD.insertOne(doc));
+db.information.find({ ip_address: { $regex: /^(24[0-9]|25[0-5])\./ } })
+  .forEach(doc => db.classE.insertOne(doc));
+db.information.aggregate([
+•	{ $group: { _id: "$gender", count: { $sum: 1 } } }])
+db.classA.aggregate([{ $group: { _id: "$gender", count: { $sum: 1 } } }])
+db.classB.aggregate([{ $group: { _id: "$gender", count: { $sum: 1 } } }])
+db.classC.aggregate([{ $group: { _id: "$gender", count: { $sum: 1 } } }])
+db.classD.aggregate([{ $group: { _id: "$gender", count: { $sum: 1 } } }])
+db.classE.aggregate([{ $group: { _id: "$gender", count: { $sum: 1 } } }])
+•	function isPrime(num) {
+  if (num <= 1) return false;
+  for (let i = 2; i <= Math.sqrt(num); i++) {
+    if (num % i === 0) return false; }
+  return true;}
+•	db.information.find().forEach(doc => {
+  if (isPrime(doc.id)) db.information.deleteOne({ _id: doc._id });
+});
+db.classA.find().forEach(doc => {
+  if (isPrime(doc.id)) db.classA.deleteOne({ _id: doc._id });
+});
+db.classB.find().forEach(doc => {
+  if (isPrime(doc.id)) db.classB.deleteOne({ _id: doc._id });
+});
+db.classC.find().forEach(doc => {
+  if (isPrime(doc.id)) db.classC.deleteOne({ _id: doc._id });
+});
+db.classD.find().forEach(doc => {
+  if (isPrime(doc.id)) db.classD.deleteOne({ _id: doc._id });
+});
+db.classE.find().forEach(doc => {
+  if (isPrime(doc.id)) db.classE.deleteOne({ _id: doc._id });
+});
+•	db.information.updateMany(
+  { email: { $regex: /\.gov$/ } },
+  { $set: { Organization: "QAU" } }
+);
+db.classA.updateMany(
+  { email: { $regex: /\.gov$/ } },
+  { $set: { Organization: "QAU" } }
+);
+db.classB.updateMany(
+  { email: { $regex: /\.gov$/ } },
+  { $set: { Organization: "QAU" } }
+);
+db.classC.updateMany(
+  { email: { $regex: /\.gov$/ } },
+  { $set: { Organization: "QAU" } }
+);
+db.classD.updateMany(
+  { email: { $regex: /\.gov$/ } },
+  { $set: { Organization: "QAU" } }
+);
+db.classE.updateMany(
+  { email: { $regex: /\.gov$/ } },
+  { $set: { Organization: "QAU" } });
+Part 3:
+I.	db.students.find({ "grades.english": { $gt: 90 } })
+II.	db.students.find({ "address.city": "Islamabad" })
+III.	db.students.find({ 
+  "grades.math": { $lt: 80 }, 
+  "address.zipcode": "44000" })
+IV.	db.students.find({}, { 
+  name: 1, 
+  "grades.computer": 1, 
+  "address.city": 1, 
+  _id: 0 })
+V.	db.students.find({ 
+  "grades.math": { $gte: 70, $lte: 90 } 
+})
+
+
+
